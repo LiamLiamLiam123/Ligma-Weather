@@ -146,7 +146,8 @@
 
   <script>
     function getWeather() {
-      const apiKey = 'fe2b58b9efc9a1f44c7937492bbf25c2';
+      const apiKey = 'ZmUyYjU4YjllZmM5YTFmNDRjNzkzNzQ5MmJiZjI1YzI=';
+      const realKey = atob(apiKey)
       const city = document.getElementById('city').value;
 
       if (!city) {
@@ -154,8 +155,8 @@
         return;
       }
 
-      const currentWeatherUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}`;
-      const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}`;
+      const currentWeatherUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${realKey}`;
+      const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${realKey}`;
 
       fetch(currentWeatherUrl)
         .then(response => response.json())
